@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hostel Management System | AYO-ADEYEMI</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      :root {
+        --primary-green: #00ed64;
+        --primary-dark: #00684a;
+        --primary-darker: #023430;
+        --white: #ffffff;
+        --black: #001e2b;
+        --gray: #889397;
+        --gray-dark1: #5c6c75;
+        --gray-dark2: #3d4f58;
+        --gray-dark3: #1c2d38;
+        --gray-light1: #c1c7c6;
+        --gray-light2: #e8edeb;
+        --gray-light3: #f9fbfa;
+        --blue: #016bf8;
+        --blue-light: #0498ec;
+        --orange: #ff6b35;
+        --red: #db3030;
+        --purple: #8b5cf6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        font-size: 14px;
+        line-height: 1.42857143;
+        color: var(--black);
+        background-color: var(--white);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Header */
+      .header {
+        background: var(--white);
+        border-bottom: 1px solid var(--gray-light2);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 24px;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--primary-dark);
+      }
+
+      .logo i {
+        font-size: 24px;
+        margin-right: 8px;
+        color: var(--primary-green);
+      }
+
+      .org-selector {
+        display: flex;
+        align-items: center;
+        background: var(--white);
+        border: 1px solid var(--gray-light1);
+        border-radius: 4px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--black);
+        text-decoration: none;
+      }
+
+      .org-selector:hover {
+        border-color: var(--gray);
+      }
+
+      .nav-item {
+        color: var(--black);
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-weight: 500;
+        font-size: 14px;
+      }
+
+      .nav-item:hover {
+        background: var(--gray-light3);
+        color: var(--black);
+      }
+
+      .user-menu {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--primary-dark);
+        color: white;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* Layout */
+      .main-layout {
+        display: flex;
+        min-height: calc(100vh - 64px);
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 280px;
+        background: var(--white);
+        border-right: 1px solid var(--gray-light2);
+        padding: 24px 0;
+        flex-shrink: 0;
+      }
+
+      .sidebar-section {
+        margin-bottom: 32px;
+      }
+
+      .sidebar-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 24px 16px;
+        color: var(--primary-dark);
+        font-weight: 600;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .sidebar-nav {
+        list-style: none;
+      }
+
+      .sidebar-nav-item {
+        margin: 0;
+      }
+
+      .sidebar-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 24px;
+        color: var(--black);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .sidebar-nav-link:hover {
+        background: var(--gray-light3);
+        color: var(--black);
+      }
+
+      .sidebar-nav-link.active {
+        background: var(--gray-light3);
+        color: var(--primary-dark);
+        border-right: 3px solid var(--primary-green);
+      }
+
+      .alert-badge {
+        background: var(--gray-light1);
+        color: var(--gray-dark1);
+        border-radius: 10px;
+        padding: 2px 6px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-left: auto;
+      }
+
+      .alert-badge.active {
+        background: var(--orange);
+        color: white;
+      }
+
+      /* Content */
+      .content {
+        flex: 1;
+        padding: 24px 32px;
+        background: var(--white);
+      }
+
+      .breadcrumbs {
+        font-size: 12px;
+        color: var(--gray);
+        margin-bottom: 16px;
+      }
+
+      .breadcrumbs a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+
+      .page-title {
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--black);
+      }
+
+      .btn-primary {
+        background: var(--primary-green);
+        color: var(--black);
+        border: none;
+        padding: 12px 20px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary:hover {
+        background: #00d058;
+        color: var(--black);
+      }
+
+      .btn-secondary {
+        background: var(--white);
+        color: var(--black);
+        border: 1px solid var(--gray-light1);
+        padding: 12px 20px;
+        border-radius: 4px;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-secondary:hover {
+        background: var(--gray-light3);
+      }
+
+      /* Search */
+      .search-container {
+        position: relative;
+        margin-bottom: 24px;
+      }
+
+      .search-input {
+        width: 100%;
+        max-width: 400px;
+        padding: 12px 16px 12px 40px;
+        border: 1px solid var(--gray-light1);
+        border-radius: 4px;
+        font-size: 14px;
+        background: var(--white);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 2px rgba(1, 107, 248, 0.1);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+        font-size: 14px;
+      }
+
+      /* KPI Cards */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .kpi-card {
+        background: var(--white);
+        border: 1px solid var(--gray-light2);
+        border-radius: 8px;
+        padding: 24px;
+        transition: all 0.2s ease;
+      }
+
+      .kpi-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transform: translateY(-1px);
+      }
+
+      .kpi-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      .kpi-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gray-dark1);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .kpi-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .kpi-icon.total {
+        background: #e3f2fd;
+        color: var(--blue);
+      }
+      .kpi-icon.open {
+        background: #fff3e0;
+        color: var(--orange);
+      }
+      .kpi-icon.resolved {
+        background: #e8f5e8;
+        color: #4caf50;
+      }
+      .kpi-icon.avg {
+        background: #f3e5f5;
+        color: var(--purple);
+      }
+
+      .kpi-value {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--black);
+        margin-bottom: 8px;
+      }
+
+      .kpi-subtitle {
+        font-size: 12px;
+        color: var(--gray);
+      }
+
+      /* Table */
+      .table-container {
+        background: var(--white);
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--gray-light2);
+        margin-bottom: 24px;
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .table th {
+        background: var(--gray-light3);
+        padding: 16px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--gray-dark1);
+        border-bottom: 1px solid var(--gray-light2);
+      }
+
+      .table td {
+        padding: 16px;
+        border-bottom: 1px solid var(--gray-light2);
+        font-size: 14px;
+      }
+
+      .table tr:hover {
+        background: var(--gray-light3);
+      }
+
+      .table a {
+        color: var(--blue);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .table a:hover {
+        text-decoration: underline;
+      }
+
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        min-width: 80px;
+        display: inline-block;
+      }
+
+      .status-pending {
+        background: #fff3e0;
+        color: #f57c00;
+      }
+
+      .status-assigned {
+        background: #e3f2fd;
+        color: #1976d2;
+      }
+
+      .status-progress {
+        background: #f3e5f5;
+        color: #7b1fa2;
+      }
+
+      .status-resolved {
+        background: #e8f5e8;
+        color: #388e3c;
+      }
+
+      .actions-cell {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-icon {
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--gray-light1);
+        background: var(--white);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--gray-dark1);
+      }
+
+      .btn-icon:hover {
+        background: var(--gray-light3);
+      }
+
+      /* Forms */
+      .form-container {
+        background: var(--white);
+        border: 1px solid var(--gray-light2);
+        border-radius: 8px;
+        padding: 32px;
+        max-width: 600px;
+      }
+
+      .form-group {
+        margin-bottom: 24px;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--black);
+        margin-bottom: 8px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid var(--gray-light1);
+        border-radius: 4px;
+        font-size: 14px;
+        background: var(--white);
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 2px rgba(1, 107, 248, 0.1);
+      }
+
+      .form-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 12px center;
+        background-repeat: no-repeat;
+        background-size: 16px;
+        padding-right: 40px;
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      /* Charts */
+      .chart-container {
+        background: var(--white);
+        border: 1px solid var(--gray-light2);
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 24px;
+      }
+
+      .chart-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .chart-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--black);
+        margin-left: 8px;
+      }
+
+      .chart-canvas {
+        height: 300px;
+      }
+
+      /* Hidden state */
+      .hidden {
+        display: none !important;
+      }
+
+      /* Animations */
+      .fade-in {
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--white);
+        border-top: 1px solid var(--gray-light2);
+        padding: 24px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: var(--gray);
+      }
+
+      .footer-left {
+        display: flex;
+        gap: 24px;
+      }
+
+      .footer-right {
+        display: flex;
+        gap: 16px;
+      }
+
+      .footer a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      .status-good {
+        color: #4caf50;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <nav class="header-nav">
+        <div class="header-left">
+          <a href="#" class="logo">
+            <i class="fas fa-building"></i>
+            AYO-ADEYEMI HMS
+          </a>
+          <div class="org-selector">
+            <span>Hostel Management - 2025</span>
+            <i
+              class="fas fa-chevron-down"
+              style="margin-left: 8px; font-size: 12px"
+            ></i>
+          </div>
+        </div>
+        <div class="header-right">
+          <a href="#" class="nav-item">Help Center</a>
+          <a href="#" class="nav-item">Support</a>
+          <button class="user-menu">A</button>
+        </div>
+      </nav>
+    </header>
+
+    <div class="main-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-header">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Management</span>
+          </div>
+          <nav>
+            <ul class="sidebar-nav">
+              <li class="sidebar-nav-item">
+                <a
+                  href="#"
+                  class="sidebar-nav-link active"
+                  onclick="showPage('dashboard')"
+                >
+                  <i class="fas fa-chart-bar"></i>
+                  Dashboard
+                </a>
+              </li>
+              <li class="sidebar-nav-item">
+                <a
+                  href="#"
+                  class="sidebar-nav-link"
+                  onclick="showPage('complaints')"
+                >
+                  <i class="fas fa-list"></i>
+                  All Complaints
+                </a>
+              </li>
+              <li class="sidebar-nav-item">
+                <a
+                  href="#"
+                  class="sidebar-nav-link"
+                  onclick="showPage('submit')"
+                >
+                  <i class="fas fa-plus-circle"></i>
+                  Submit Complaint
+                </a>
+              </li>
+              <li class="sidebar-nav-item">
+                <a
+                  href="#"
+                  class="sidebar-nav-link"
+                  onclick="showPage('analytics')"
+                >
+                  <i class="fas fa-chart-pie"></i>
+                  Analytics
+                </a>
+              </li>
+              <li class="sidebar-nav-item">
+                <a href="#" class="sidebar-nav-link">
+                  <i class="fas fa-download"></i>
+                  Reports
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page-content">
+          <div class="breadcrumbs">
+            <a href="#">AYO-ADEYEMI HMS</a> / Dashboard
+          </div>
+
+          <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+            <div style="display: flex; gap: 12px">
+              <button class="btn-secondary" onclick="exportData()">
+                <i class="fas fa-download"></i>
+                Export Data
+              </button>
+              <button class="btn-primary" onclick="showPage('submit')">
+                <i class="fas fa-plus"></i>
+                New Complaint
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Complaints</span>
+                <div class="kpi-icon total">
+                  <i class="fas fa-file-text"></i>
+                </div>
+              </div>
+              <div class="kpi-value" id="totalComplaints">0</div>
+              <div class="kpi-subtitle">All time submissions</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Open Cases</span>
+                <div class="kpi-icon open">
+                  <i class="fas fa-clock"></i>
+                </div>
+              </div>
+              <div class="kpi-value" id="openComplaints">0</div>
+              <div class="kpi-subtitle">Pending resolution</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Resolved</span>
+                <div class="kpi-icon resolved">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+              </div>
+              <div class="kpi-value" id="resolvedComplaints">0</div>
+              <div class="kpi-subtitle">Successfully completed</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Avg Resolution</span>
+                <div class="kpi-icon avg">
+                  <i class="fas fa-stopwatch"></i>
+                </div>
+              </div>
+              <div class="kpi-value" id="avgResolution">0 hrs</div>
+              <div class="kpi-subtitle">Average time to resolve</div>
+            </div>
+          </div>
+
+          <!-- Recent Complaints Table -->
+          <div class="table-container">
+            <div style="padding: 24px 24px 0">
+              <h3
+                style="font-size: 18px; font-weight: 600; margin-bottom: 16px"
+              >
+                <i
+                  class="fas fa-history"
+                  style="margin-right: 8px; color: var(--blue)"
+                ></i>
+                Recent Complaints
+              </h3>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Hostel</th>
+                  <th>Room</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                </tr>
+              </thead>
+              <tbody id="recentComplaintsTable">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- All Complaints Page -->
+        <div id="complaints-page" class="page-content hidden">
+          <div class="breadcrumbs">
+            <a href="#">AYO-ADEYEMI HMS</a> / All Complaints
+          </div>
+
+          <div class="page-header">
+            <h1 class="page-title">All Complaints</h1>
+            <div style="display: flex; gap: 12px">
+              <button class="btn-secondary" onclick="exportData()">
+                <i class="fas fa-download"></i>
+                Export
+              </button>
+              <button class="btn-primary" onclick="showPage('submit')">
+                <i class="fas fa-plus"></i>
+                New Complaint
+              </button>
+            </div>
+          </div>
+
+          <div class="search-container">
+            <div style="position: relative; display: inline-block">
+              <i class="fas fa-search search-icon"></i>
+              <input
+                type="search"
+                class="search-input"
+                placeholder="Find a complaint..."
+                id="searchInput"
+              />
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Hostel</th>
+                  <th>Room</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="complaintsTable">
+                <!-- Dynamic content -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Submit Complaint Page -->
+        <div id="submit-page" class="page-content hidden">
+          <div class="breadcrumbs">
+            <a href="#">AYO-ADEYEMI HMS</a> / Submit Complaint
+          </div>
+
+          <div class="page-header">
+            <h1 class="page-title">Submit New Complaint</h1>
+          </div>
+
+          <div class="form-container">
+            <form onsubmit="submitComplaint(event)">
+              <div class="form-group">
+                <label class="form-label">Hostel</label>
+                <select id="hostel" class="form-input form-select" required>
+                  <option value="">Select Hostel</option>
+                  <option value="JAH">JAH</option>
+                  <option value="IBADAN">IBADAN</option>
+                  <option value="LAGOS">LAGOS</option>
+                  <option value="PREMIUM">PREMIUM</option>
+                  <option value="DLW">DLW</option>
+                  <option value="UMH">UMH</option>
+                  <option value="UFH">UFH</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Room Number</label>
+                <input
+                  type="text"
+                  id="room"
+                  class="form-input"
+                  placeholder="e.g., A101"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Complaint Type</label>
+                <select id="type" class="form-input form-select" required>
+                  <option value="">Select Type</option>
+                  <option value="Plumbing">Plumbing</option>
+                  <option value="Electrical">Electrical</option>
+                  <option value="Maintenance">Maintenance</option>
+                  <option value="Cleaning">Cleaning</option>
+                  <option value="Security">Security</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea
+                  id="description"
+                  class="form-input form-textarea"
+                  placeholder="Please describe your complaint in detail..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                <i class="fas fa-paper-plane"></i>
+                Submit Complaint
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div id="analytics-page" class="page-content hidden">
+          <div class="breadcrumbs">
+            <a href="#">AYO-ADEYEMI HMS</a> / Analytics
+          </div>
+
+          <div class="page-header">
+            <h1 class="page-title">Analytics & Reports</h1>
+          </div>
+
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 24px;
+              margin-bottom: 24px;
+            "
+          >
+            <div class="chart-container">
+              <div class="chart-header">
+                <i class="fas fa-pie-chart" style="color: var(--blue)"></i>
+                <span class="chart-title">Complaints by Hostel</span>
+              </div>
+              <div class="chart-canvas">
+                <canvas id="hostelChart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <div class="chart-header">
+                <i
+                  class="fas fa-bar-chart"
+                  style="color: var(--primary-green)"
+                ></i>
+                <span class="chart-title">Complaints by Type</span>
+              </div>
+              <div class="chart-canvas">
+                <canvas id="typeChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <div class="chart-header">
+              <i class="fas fa-line-chart" style="color: var(--orange)"></i>
+              <span class="chart-title">Trend Over Time</span>
+            </div>
+            <div class="chart-canvas">
+              <canvas id="trendChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <div>
+          <strong>System Status:</strong>
+          <span class="status-good">All Good</span>
+        </div>
+        <div>
+          <strong>Last Updated:</strong> <span id="lastUpdate">Just now</span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <span>©2025 AYO-ADEYEMI HMS</span>
+        <a href="#">Status</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact Support</a>
+      </div>
+    </footer>
+
+    <script>
+      // --- DATA MANAGEMENT ---
+      let complaints = [];
+      let currentPage = "dashboard";
+      let charts = {};
+      const API_BASE_URL = "https://hostel-management-weld.vercel.app";
+
+      // --- API FUNCTIONS ---
+      async function fetchComplaints() {
+        const response = await fetch(`${API_BASE_URL}/api/complaints`);
+        const data = await response.json();
+        complaints = data;
+        return data;
+      }
+
+      async function fetchDashboardStats() {
+        const response = await fetch(
+          `${API_BASE_URL}/api/complaints/stats/dashboard`
+        );
+        return await response.json();
+      }
+
+      async function createComplaint(complaintData) {
+        const response = await fetch(`${API_BASE_URL}/api/complaints`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(complaintData),
+        });
+        return await response.json();
+      }
+
+      async function updateComplaintStatus(id, status) {
+        const response = await fetch(`${API_BASE_URL}/api/complaints/${id}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ status }),
+        });
+        return await response.json();
+      }
+
+      // --- NAVIGATION ---
+      function showPage(pageId) {
+        // Hide all pages
+        document.querySelectorAll(".page-content").forEach((page) => {
+          page.classList.add("hidden");
+        });
+
+        // Show selected page
+        document.getElementById(pageId + "-page").classList.remove("hidden");
+        document.getElementById(pageId + "-page").classList.add("fade-in");
+
+        // Update sidebar active state
+        document.querySelectorAll(".sidebar-nav-link").forEach((link) => {
+          link.classList.remove("active");
+        });
+        event.target.closest(".sidebar-nav-link").classList.add("active");
+
+        currentPage = pageId;
+        updateLastUpdated();
+
+        // Load page-specific content
+        switch (pageId) {
+          case "dashboard":
+            loadDashboard();
+            break;
+          case "complaints":
+            loadComplaintsPage();
+            break;
+          case "analytics":
+            loadAnalytics();
+            break;
+        }
+      }
+
+      // --- PAGE LOADING FUNCTIONS ---
+      async function loadDashboard() {
+        showLoadingState("dashboard");
+        await updateKPIs();
+        await renderRecentComplaints();
+        hideLoadingState("dashboard");
+      }
+
+      async function loadComplaintsPage() {
+        showLoadingState("complaints");
+        await renderComplaintsTable();
+        hideLoadingState("complaints");
+      }
+
+      async function loadAnalytics() {
+        showLoadingState("analytics");
+        await fetchComplaints();
+        setTimeout(renderCharts, 100);
+        hideLoadingState("analytics");
+      }
+
+      // --- FORM SUBMISSION ---
+      async function submitComplaint(event) {
+        event.preventDefault();
+        showLoadingState("submit");
+
+        const hostel = document.getElementById("hostel").value;
+        const room = document.getElementById("room").value;
+        const type = document.getElementById("type").value;
+        const description = document.getElementById("description").value;
+
+        const complaintData = {
+          hostel,
+          room,
+          type,
+          description,
+        };
+
+        const newComplaint = await createComplaint(complaintData);
+
+        // Show success notification
+        showNotification("Complaint submitted successfully!", "success");
+
+        // Reset form
+        event.target.reset();
+
+        hideLoadingState("submit");
+
+        // Auto-switch to dashboard after 2 seconds
+        setTimeout(() => {
+          showPage("dashboard");
+        }, 2000);
+      }
+
+      // --- DATA RENDERING ---
+      async function updateKPIs() {
+        const stats = await fetchDashboardStats();
+
+        document.getElementById("totalComplaints").textContent = stats.total;
+        document.getElementById("openComplaints").textContent = stats.open;
+        document.getElementById("resolvedComplaints").textContent =
+          stats.resolved;
+        document.getElementById(
+          "avgResolution"
+        ).textContent = `${stats.avgResolution} hrs`;
+      }
+
+      async function renderRecentComplaints() {
+        await fetchComplaints();
+        const tbody = document.getElementById("recentComplaintsTable");
+        const recentComplaints = complaints.slice(-5).reverse(); // Last 5, most recent first
+
+        tbody.innerHTML = recentComplaints
+          .map(
+            (complaint) => `
+                <tr>
+                    <td><strong>#${complaint.id}</strong></td>
+                    <td>${complaint.hostel}</td>
+                    <td>${complaint.room}</td>
+                    <td>${complaint.type}</td>
+                    <td>
+                        <span class="status-badge status-${complaint.status
+                          .toLowerCase()
+                          .replace(" ", "")}">${complaint.status}</span>
+                    </td>
+                    <td>${new Date(
+                      complaint.submitted
+                    ).toLocaleDateString()}</td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      async function renderComplaintsTable() {
+        await fetchComplaints();
+        const tbody = document.getElementById("complaintsTable");
+
+        tbody.innerHTML = complaints
+          .map(
+            (complaint) => `
+                <tr>
+                    <td><strong>#${complaint.id}</strong></td>
+                    <td>${complaint.hostel}</td>
+                    <td>${complaint.room}</td>
+                    <td>${complaint.type}</td>
+                    <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" 
+                        title="${complaint.description}">${
+              complaint.description
+            }</td>
+                    <td>
+                        <span class="status-badge status-${complaint.status
+                          .toLowerCase()
+                          .replace(" ", "")}">${complaint.status}</span>
+                    </td>
+                    <td>${new Date(
+                      complaint.submitted
+                    ).toLocaleDateString()}</td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      async function updateStatus(id, newStatus) {
+        const updatedComplaint = await updateComplaintStatus(id, newStatus);
+
+        showNotification(
+          `Complaint #${id} status updated to ${newStatus}`,
+          "info"
+        );
+
+        // Refresh current view
+        if (currentPage === "complaints") {
+          await renderComplaintsTable();
+        } else if (currentPage === "dashboard") {
+          await updateKPIs();
+          await renderRecentComplaints();
+        }
+      }
+
+      async function renderCharts() {
+        // Destroy existing charts
+        Object.values(charts).forEach((chart) => {
+          if (chart) chart.destroy();
+        });
+
+        // Hostel distribution
+        const hostelCounts = complaints.reduce((acc, c) => {
+          acc[c.hostel] = (acc[c.hostel] || 0) + 1;
+          return acc;
+        }, {});
+
+        // Type distribution
+        const typeCounts = complaints.reduce((acc, c) => {
+          acc[c.type] = (acc[c.type] || 0) + 1;
+          return acc;
+        }, {});
+
+        // Trend data
+        const trendCounts = complaints.reduce((acc, c) => {
+          const date = new Date(c.submitted).toLocaleDateString();
+          acc[date] = (acc[date] || 0) + 1;
+          return acc;
+        }, {});
+
+        const sortedTrendKeys = Object.keys(trendCounts).sort(
+          (a, b) => new Date(a) - new Date(b)
+        );
+        const sortedTrendValues = sortedTrendKeys.map(
+          (key) => trendCounts[key]
+        );
+
+        const colors = [
+          "#016BF8",
+          "#00ED64",
+          "#FF6B35",
+          "#8B5CF6",
+          "#F59E0B",
+          "#10B981",
+          "#EC4899",
+          "#14B8A6",
+        ];
+
+        // Hostel Chart
+        const hostelCtx = document.getElementById("hostelChart");
+        if (hostelCtx) {
+          charts.hostel = new Chart(hostelCtx, {
+            type: "doughnut",
+            data: {
+              labels: Object.keys(hostelCounts),
+              datasets: [
+                {
+                  data: Object.values(hostelCounts),
+                  backgroundColor: colors,
+                  borderWidth: 0,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: "bottom",
+                  labels: { padding: 20, usePointStyle: true },
+                },
+              },
+            },
+          });
+        }
+
+        // Type Chart
+        const typeCtx = document.getElementById("typeChart");
+        if (typeCtx) {
+          charts.type = new Chart(typeCtx, {
+            type: "bar",
+            data: {
+              labels: Object.keys(typeCounts),
+              datasets: [
+                {
+                  data: Object.values(typeCounts),
+                  backgroundColor: "#016BF8",
+                  borderRadius: 6,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true } },
+            },
+          });
+        }
+
+        // Trend Chart
+        const trendCtx = document.getElementById("trendChart");
+        if (trendCtx) {
+          charts.trend = new Chart(trendCtx, {
+            type: "line",
+            data: {
+              labels: sortedTrendKeys,
+              datasets: [
+                {
+                  label: "Daily Complaints",
+                  data: sortedTrendValues,
+                  borderColor: "#FF6B35",
+                  backgroundColor: "rgba(255, 107, 53, 0.1)",
+                  fill: true,
+                  tension: 0.4,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true } },
+            },
+          });
+        }
+      }
+
+      // --- LOADING STATES ---
+      function showLoadingState(pageId) {
+        const page = document.getElementById(pageId + "-page");
+        if (page) {
+          page.style.opacity = "0.6";
+          page.style.pointerEvents = "none";
+        }
+      }
+
+      function hideLoadingState(pageId) {
+        const page = document.getElementById(pageId + "-page");
+        if (page) {
+          page.style.opacity = "1";
+          page.style.pointerEvents = "auto";
+        }
+      }
+
+      // --- UTILITY FUNCTIONS ---
+      function updateLastUpdated() {
+        document.getElementById("lastUpdate").textContent =
+          new Date().toLocaleTimeString();
+      }
+
+      function showNotification(message, type = "info") {
+        const notification = document.createElement("div");
+        notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${
+                  type === "success"
+                    ? "#4CAF50"
+                    : type === "error"
+                    ? "#f44336"
+                    : "#2196F3"
+                };
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-weight: 500;
+                animation: slideIn 0.3s ease;
+            `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.style.animation = "slideOut 0.3s ease";
+          setTimeout(() => notification.remove(), 300);
+        }, 3000);
+      }
+
+      async function exportData() {
+        await fetchComplaints();
+        const csvContent =
+          "data:text/csv;charset=utf-8," +
+          "ID,Hostel,Room,Type,Status,Submitted,Resolved,Description\n" +
+          complaints
+            .map(
+              (c) =>
+                `${c.id},"${c.hostel}","${c.room}","${c.type}","${
+                  c.status
+                }","${new Date(c.submitted).toLocaleString()}","${
+                  c.resolved ? new Date(c.resolved).toLocaleString() : "N/A"
+                }","${c.description}"`
+            )
+            .join("\n");
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute(
+          "download",
+          `hostel_complaints_${new Date().toISOString().split("T")[0]}.csv`
+        );
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showNotification("Data exported successfully!", "success");
+      }
+
+      // Search functionality
+      document
+        .getElementById("searchInput")
+        ?.addEventListener("input", function (e) {
+          const searchTerm = e.target.value.toLowerCase();
+          const tbody = document.getElementById("complaintsTable");
+          const rows = tbody.querySelectorAll("tr");
+
+          rows.forEach((row) => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(searchTerm) ? "" : "none";
+          });
+        });
+
+      // --- INITIALIZATION ---
+      document.addEventListener("DOMContentLoaded", function () {
+        loadDashboard();
+
+        // Auto-refresh every 30 seconds
+        setInterval(() => {
+          updateLastUpdated();
+          if (currentPage === "dashboard") {
+            updateKPIs();
+            renderRecentComplaints();
+          }
+        }, 30000);
+      });
+
+      // Add animation CSS
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(300px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(300px); opacity: 0; }
+            }
+        `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
